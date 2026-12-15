@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takmir Masjid Baiturrohmah</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Modern & Youthful) + Amiri (Kaligrafi Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        takmir: {
+                            DEFAULT: '#233686',
+                            dark: '#182663',
+                            light: '#334ba8',
+                            soft: '#eef2ff',
+                        },
+                        gold: {
+                            DEFAULT: '#D97706',
+                            light: '#F59E0B',
+                            soft: '#FEF3C7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(35, 54, 134, 0.12)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-takmir selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         HEADER / NAVBAR (Solid Biru #233686)
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-[#233686] text-white shadow-lg border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand & Logo Takmir -->
+                <a href="#beranda" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                        <img 
+                            src="https://github.com/virtueterna28/DKM/blob/main/takmir%20logo.png?raw=true" 
+                            alt="Logo Takmir Masjid Baiturrohmah" 
+                            class="w-full h-full object-contain"
+                            onerror="this.src='https://placehold.co/100x100/233686/ffffff?text=TMB'"
+                        >
+                    </div>
+                    <div>
+                        <span class="block font-bold text-base sm:text-lg tracking-tight leading-tight text-white">
+                            Takmir Masjid Baiturrohmah
+                        </span>
+                        <span class="block text-xs text-blue-200 font-medium tracking-wide">
+                            Ar-Rohmah Putra
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-blue-100">
+                    <a href="#beranda" class="hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all">Beranda</a>
+                    <a href="#tentang" class="hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all">Tentang</a>
+                    <a href="#visi-misi" class="hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all">Visi & Misi</a>
+                    <a href="#struktur" class="hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all">Struktur</a>
+                    <a href="#fasilitas" class="hover:text-white transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all">Fasilitas & Sosmed</a>
+                </nav>
+
+                <!-- CTA Button (Hubungi Kami -> IG Takmir) & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a 
+                        href="https://www.instagram.com/takmir.baiturrohmah/" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#233686] font-semibold text-sm shadow-md hover:bg-amber-400 hover:text-slate-900 transition-all duration-300 transform hover:-translate-y-0.5"
+                    >
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span>Hubungi Kami</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button 
+                        id="mobile-menu-btn" 
+                        aria-label="Buka Menu Navigasi"
+                        class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white focus:outline-none transition-colors"
+                    >
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#1a2968] border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white font-medium">Beranda</a>
+            <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white font-medium">Tentang Takmir</a>
+            <a href="#visi-misi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white font-medium">Visi, Misi & Moto</a>
+            <a href="#struktur" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white font-medium">Struktur Keanggotaan</a>
+            <a href="#fasilitas" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white font-medium">Fasilitas & Media Sosial</a>
+            <div class="pt-3 px-2">
+                <a 
+                    href="https://www.instagram.com/takmir.baiturrohmah/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-amber-400 text-slate-900 font-bold text-sm shadow-md"
+                >
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span>Hubungi Kami via Instagram</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION DENGAN IMAGE SLIDER
+         ===================================================================== -->
+    <section id="beranda" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#152259]">
+        
+        <!-- Background Image Slider -->
+        <div id="hero-slider" class="absolute inset-0 w-full h-full">
+            <!-- Slide 1 -->
+            <div class="hero-slide active absolute inset-0 w-full h-full">
+                <img 
+                    src="https://github.com/virtueterna28/DKM/blob/main/1.png?raw=true" 
+                    alt="Suasana Masjid Baiturrohmah 1" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/1600x900/233686/ffffff?text=Masjid+Baiturrohmah+1'"
+                >
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full">
+                <img 
+                    src="https://github.com/virtueterna28/DKM/blob/main/2.png?raw=true" 
+                    alt="Kegiatan Pemakmuran Masjid 2" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/1600x900/182663/ffffff?text=Masjid+Baiturrohmah+2'"
+                >
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full">
+                <img 
+                    src="https://github.com/virtueterna28/DKM/blob/main/5.png?raw=true" 
+                    alt="Syiar Santri Ar-Rohmah Putra 3" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/1600x900/233686/ffffff?text=Masjid+Baiturrohmah+3'"
+                >
+            </div>
+        </div>
+
+        <!-- Gradient Overlay Elegan Biru #233686 agar Teks Tajam & Kontras -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#131f54]/85 via-[#233686]/75 to-[#131f54]/90 z-10"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
+            
+            <!-- Main Title -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
+                Takmir Masjid <span class="text-amber-400">Baiturrohmah</span>
+            </h1>
+            <p class="text-lg sm:text-2xl font-medium text-blue-100 mb-6">
+                Ar-Rohmah Putra - pesantren Hidayatullah Malang
+            </p>
+
+            <!-- Kutipan Ayat Al-Qur'an (QS. At-Taubah: 18) -->
+            <div class="max-w-2xl mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 mb-8">
+                <p class="font-arabic text-xl sm:text-2xl text-amber-300 leading-loose mb-1" dir="rtl">
+                    إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ
+                </p>
+                <p class="text-xs sm:text-sm text-blue-100 italic">
+                    “Sesungguhnya yang memakmurkan masjid-masjid Allah hanyalah orang-orang yang beriman kepada Allah dan hari akhir.” (QS. At-Taubah: 18)
+                </p>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a 
+                    href="https://www.instagram.com/takmir.baiturrohmah/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-base shadow-xl shadow-amber-500/20 transition-all duration-300 transform hover:-translate-y-1"
+                >
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                    <span>Hubungi Kami</span>
+                </a>
+                <a 
+                    href="#tentang" 
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base transition-all duration-300"
+                >
+                    <span>Jelajahi Profil</span>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Controls (Prev / Next) -->
+        <button 
+            id="prev-slide" 
+            aria-label="Slide Sebelumnya"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all focus:outline-none"
+        >
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button 
+            id="next-slide" 
+            aria-label="Slide Berikutnya"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all focus:outline-none"
+        >
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Slider Dots Indicator -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+            <button class="slider-dot w-8 h-2.5 rounded-full bg-amber-400 transition-all duration-300" data-index="0" aria-label="Gambar 1"></button>
+            <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300" data-index="1" aria-label="Gambar 2"></button>
+            <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300" data-index="2" aria-label="Gambar 3"></button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 1: TENTANG TAKMIR
+         ===================================================================== -->
+    <section id="tentang" class="py-20 sm:py-28 bg-white islamic-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                
+                <!-- Kolom Kiri: Teks Deskripsi -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-takmir-soft text-[#233686] text-xs font-bold uppercase tracking-wider mb-4">
+                        <i class="fa-solid fa-crescent-and-star"></i>
+                        <span>Tentang Takmir</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-6">
+                        Menghidupkan Cahaya Masjid di Lingkungan <span class="text-[#233686]">Ar-Rohmah Putra</span>
+                    </h2>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
+                        <strong class="text-[#233686] font-semibold">Takmir Masjid</strong> atau <em>Imaratul Masjid</em> merupakan organisasi pemakmuran masjid dalam upaya, kegiatan, perbuatan meramaikan, dan menyemarakkan masjid dengan kegiatan keagamaan yang dapat membawa seseorang kepada Ridha dan rahmat Allah SWT.
+                    </p>
+                    
+                    <p class="text-slate-600 text-base leading-relaxed mb-7">
+                        Di lingkungan <strong>Pesantren Ar-Rohmah Putra</strong>, Takmir Masjid Baiturrohmah menjadi wadah kaderisasi santri untuk belajar kepemimpinan, kedisiplinan ibadah, syiar dakwah kreatif, serta pelayanan umat yang amanah dan berakhlakul karimah.
+                    </p>
+
+                    <!-- Mutiara Hikmah Islami -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border-l-4 border-[#233686] shadow-sm mb-8">
+                        <p class="text-sm sm:text-base text-slate-700 italic font-medium">
+                            “Barangsiapa membangun masjid karena Allah, meskipun hanya selubang tempat burung bertelur atau lebih kecil, maka Allah bangunkan baginya rumah di surga.”
+                        </p>
+                        <span class="block mt-2 text-xs font-bold text-[#233686]">— HR. Ibnu Majah & Ahmad</span>
+                    </div>
+
+                    <!-- Highlight Pillars -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="p-4 rounded-2xl bg-takmir-soft/60 text-center border border-blue-100">
+                            <i class="fa-solid fa-hands-praying text-[#233686] text-xl mb-1.5"></i>
+                            <div class="font-bold text-slate-900 text-sm">Ibadah</div>
+                            <div class="text-xs text-slate-500">Khusyuk & Tertib</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-takmir-soft/60 text-center border border-blue-100">
+                            <i class="fa-solid fa-book-quran text-[#233686] text-xl mb-1.5"></i>
+                            <div class="font-bold text-slate-900 text-sm">Tarbiyah</div>
+                            <div class="text-xs text-slate-500">Kajian & Santri</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-takmir-soft/60 text-center border border-blue-100">
+                            <i class="fa-solid fa-hand-holding-heart text-[#233686] text-xl mb-1.5"></i>
+                            <div class="font-bold text-slate-900 text-sm">Khidmat</div>
+                            <div class="text-xs text-slate-500">Pelayanan Umat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Gambar Masjid Baiturrohmah -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative group">
+                        <!-- Dekorasi Bingkai Belakang -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-[#233686] to-amber-400 rounded-3xl opacity-20 blur-lg group-hover:opacity-30 transition-opacity duration-500"></div>
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
+                            <img 
+                                src="https://github.com/virtueterna28/DKM/blob/main/masjid.jpg?raw=true" 
+                                alt="Masjid Baiturrohmah Pondok Pesantren Ar-Rohmah Putra" 
+                                class="w-full h-[360px] sm:h-[460px] object-cover transform group-hover:scale-105 transition-transform duration-700"
+                                onerror="this.src='https://placehold.co/800x600/233686/ffffff?text=Masjid+Baiturrohmah'"
+                            >
+                            <!-- Caption Overlay di Bawah Gambar -->
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#131f54]/95 via-[#131f54]/60 to-transparent p-6 text-white">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-bold shrink-0">
+                                        <i class="fa-solid fa-mosque"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-base sm:text-lg">Masjid Baiturrohmah</h3>
+                                        <p class="text-xs text-blue-200">Pusat Peradaban & Pembinaan Santri Ar-Rohmah Putra</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 2: VISI, MISI, DAN MOTO
+         ===================================================================== -->
+    <section id="visi-misi" class="py-20 sm:py-28 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-takmir-soft text-[#233686] text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Arah & Landasan Gerak</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    Visi, Misi & Moto Ketakmiran
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Komitmen kami dalam membangun generasi santri yang cinta masjid, berilmu syar'i, dan memberi manfaat nyata bagi umat.
+                </p>
+            </div>
+
+            <!-- Visi & Moto Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                
+                <!-- Card Visi -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-slate-100 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Visi Utama</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Menjadi Pusat Edukasi & Teladan Umat</h3>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                            “Menjadikan masjid sebagai tempat edukasi bagi para santri dalam bergerak dan mengajak umat kepada kebenaran agar mewujudkan Islam yang kaffah sehingga dapat menjadi individu teladan bagi masyarakat dengan pedoman syariah Islam.”
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#233686]">
+                        <i class="fa-solid fa-circle-check text-amber-500"></i>
+                        <span>Berlandaskan Al-Qur'an, As-Sunnah, dan Nilai Kepesantrenan</span>
+                    </div>
+                </div>
+
+                <!-- Card Moto Spesial (Kaligrafi Arab Amiri) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-[#233686] via-[#1c2c70] to-[#131f54] text-white rounded-3xl p-8 sm:p-10 shadow-xl islamic-pattern-light flex flex-col justify-center items-center text-center relative overflow-hidden reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-3">Moto Ketakmiran</span>
+                    
+                    <!-- Kaligrafi Arab -->
+                    <p class="font-arabic text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-relaxed my-3" dir="rtl">
+                        خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ
+                    </p>
+                    
+                    <div class="w-16 h-1 bg-amber-400 rounded-full my-4"></div>
+                    
+                    <p class="text-blue-100 text-base sm:text-lg font-medium italic">
+                        “(Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia)”
+                    </p>
+                    <span class="mt-3 text-xs text-blue-300">— HR. Ahmad, Ath-Thabrani, Ad-Daruqutni</span>
+                </div>
+            </div>
+
+            <!-- Card Misi (4 Poin) -->
+            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-slate-100 reveal">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-takmir-soft text-[#233686] flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Langkah Strategis</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Misi Takmir Masjid Baiturrohmah</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Misi 1 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-takmir-soft/50 border border-slate-100 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-[#233686] text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                            1
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Mengajak santri agar mewujudkan <strong>Islam kaffah</strong> kepada masyarakat sehingga menjadi teladan bagi umat.
+                        </p>
+                    </div>
+
+                    <!-- Misi 2 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-takmir-soft/50 border border-slate-100 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-[#233686] text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                            2
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Membiasakan santri untuk <strong>menghidupkan masjid</strong> melalui kegiatan ibadah, dakwah, dan pengabdian sosial.
+                        </p>
+                    </div>
+
+                    <!-- Misi 3 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-takmir-soft/50 border border-slate-100 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-[#233686] text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                            3
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Menjadikan masjid sebagai inspirasi dalam <strong>membangun peradaban umat</strong> guna mewujudkan <em>Islam rahmatan lil ‘alamin</em>.
+                        </p>
+                    </div>
+
+                    <!-- Misi 4 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-takmir-soft/50 border border-slate-100 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-[#233686] text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                            4
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Mengoptimalkan peran <strong>Masjid Baiturrohmah</strong> sebagai pusat ibadah, pendidikan, dan pembinaan umat.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 3: STRUKTUR KEANGGOTAAN (DATA-DRIVEN JS)
+         ===================================================================== -->
+    <section id="struktur" class="py-20 sm:py-28 bg-white islamic-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-takmir-soft text-[#233686] text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>Kader Pemakmur Masjid</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    Struktur Keanggotaan Takmir
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Sinergi para Asatidz Pembina dan Pengurus Santri Masjid Baiturrohmah Pondok Pesantren Ar-Rohmah Putra.
+                </p>
+            </div>
+
+            <!-- Filter Kategori Departemen -->
+            <div id="department-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-[#233686] text-white shadow-md transition-all">
+                    Semua Pengurus
+                </button>
+                <button data-filter="Pembina" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-takmir-soft hover:text-[#233686] transition-all">
+                    Pembina
+                </button>
+                <button data-filter="Pengurus Inti" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-takmir-soft hover:text-[#233686] transition-all">
+                    Pengurus Inti
+                </button>
+                <button data-filter="Departemen Idarah" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-takmir-soft hover:text-[#233686] transition-all">
+                    Dept. Idarah
+                </button>
+                <button data-filter="Departemen Ri’ayah" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-takmir-soft hover:text-[#233686] transition-all">
+                    Dept. Ri’ayah
+                </button>
+                <button data-filter="Departemen Imarah" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-takmir-soft hover:text-[#233686] transition-all">
+                    Dept. Imarah
+                </button>
+            </div>
+
+            <!-- Container Daftar Pengurus (Di-render otomatis oleh JavaScript) -->
+            <div id="struktur-container" class="space-y-14"></div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 4: LAPORAN KEUANGAN TRANSPARAN
+         ===================================================================== -->
+    <section id="keuangan" class="py-20 sm:py-28 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-takmir-soft text-[#233686] text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>Amanah & Transparansi</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+                    Laporan Keuangan Takmir
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Bentuk pertanggungjawaban dan keterbukaan informasi pengelolaan kas Masjid Baiturrohmah.
+                </p>
+            </div>
+
+            <!-- Kartu Laporan Keuangan -->
+            <div class="bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden reveal">
+                
+                <!-- Top Banner -->
+                <div class="bg-[#233686] px-6 sm:px-10 py-6 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-amber-300 text-xl">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg sm:text-xl">Kas Masjid Baiturrohmah</h3>
+                            <p class="text-xs sm:text-sm text-blue-200">Divisi Keuangan & Bendahara Umum</p>
+                        </div>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 border border-white/20 text-sm font-semibold self-start sm:self-auto">
+                        <i class="fa-regular fa-calendar-check text-amber-300"></i>
+                        <span>Tanggal: <span id="financial-date">-</span></span>
+                    </div>
+                </div>
+
+                <!-- Grid Nominal Keuangan -->
+                <div class="p-6 sm:p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        
+                        <!-- Total Saldo -->
+                        <div class="p-6 rounded-2xl bg-gradient-to-br from-takmir-soft to-blue-50 border border-blue-200/70">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#233686]">Total Saldo Kas</span>
+                                <span class="w-8 h-8 rounded-lg bg-[#233686] text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-coins"></i>
+                                </span>
+                            </div>
+                            <div id="financial-total" class="text-3xl sm:text-4xl font-extrabold text-[#233686] tracking-tight">
+                                -
+                            </div>
+                            <span class="inline-block mt-2 text-xs text-slate-500">Per tanggal <span id="financial-date-caption">-</span></span>
+                        </div>
+
+                        <!-- Pemasukan -->
+                        <div class="p-6 rounded-2xl bg-emerald-50/60 border border-emerald-200/70">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Pemasukan</span>
+                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </span>
+                            </div>
+                            <div id="financial-income" class="text-3xl font-extrabold text-slate-800">
+                                -
+                            </div>
+                            <span class="inline-block mt-2 text-xs text-slate-500">Pemasukan sesuai laporan spreadsheet</span>
+                        </div>
+
+                        <!-- Pengeluaran -->
+                        <div class="p-6 rounded-2xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Pengeluaran</span>
+                                <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-arrow-trend-down"></i>
+                                </span>
+                            </div>
+                            <div id="financial-expense" class="text-3xl font-extrabold text-slate-800">
+                                -
+                            </div>
+                            <span class="inline-block mt-2 text-xs text-slate-500">Pengeluaran sesuai laporan spreadsheet</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Kata-kata Islami tentang Amanah & Sedekah -->
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <div>
+                            <p class="font-arabic text-xl text-[#233686] font-bold mb-1" dir="rtl">
+                                مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ
+                            </p>
+                            <p class="text-sm sm:text-base text-slate-700 italic">
+                                “Sedekah itu tidak akan mengurangi harta sedikit pun.” <span class="font-semibold not-italic text-[#233686]">(HR. Muslim)</span> — Setiap amanah infak dan operasional masjid dijaga dengan penuh tanggung jawab demi kemakmuran rumah Allah SWT.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Data spreadsheet keuangan takmir -->
+            <div class="mt-10 overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-soft reveal">
+                <div class="flex flex-col gap-3 border-b border-slate-200 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Data Keuangan Takmir</h3>
+                        <p class="mt-1 text-sm text-slate-600">Rincian laporan keuangan dari spreadsheet takmir.</p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/1YU-Cs9ZFBLfOYy5beds9pJKsGdJno-JtpFX2qGGWkIE/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#233686] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#182663]">
+                        <span>Buka Spreadsheet</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+                <iframe
+                    src="https://docs.google.com/spreadsheets/d/1YU-Cs9ZFBLfOYy5beds9pJKsGdJno-JtpFX2qGGWkIE/edit?usp=sharing&amp;embedded=true"
+                    title="Spreadsheet laporan keuangan Takmir Masjid Baiturrohmah"
+                    class="h-[600px] w-full bg-white sm:h-[720px]"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 5: FASILITAS MASJID & MEDIA SOSIAL KETAKMIRAN
+         ===================================================================== -->
+    <section id="fasilitas" class="py-20 sm:py-28 bg-white islamic-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- SUB-BAGIAN A: FASILITAS MASJID -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-takmir-soft text-[#233686] text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Kenyamanan Ibadah</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    Fasilitas Masjid Baiturrohmah
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Sarana penunjang yang terjaga kebersihan dan kelayakannya untuk kekhusyukan ibadah serta kegiatan tarbiyah santri.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-24 reveal">
+                <!-- Fasilitas 1 -->
+                <div class="p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 hover:shadow-soft transition-all duration-300 group">
+                    <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Ruang Utama Shalat Luas & Nyaman</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Area shalat berjamaah yang bersih, sejuk, dan tertata rapi untuk menampung seluruh santri serta asatidz dengan khusyuk.
+                    </p>
+                </div>
+
+                <!-- Fasilitas 2 -->
+                <div class="p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 hover:shadow-soft transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Area Wudhu & Sanitasi Terjaga</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Fasilitas tempat wudhu yang memadai, bersih, dan dirawat secara berkala oleh Departemen Imarah & Inventaris.
+                    </p>
+                </div>
+
+                <!-- Fasilitas 3 -->
+                <div class="p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 hover:shadow-soft transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Pojok Literasi & Mushaf Al-Qur'an</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Tersedia rak mushaf Al-Qur'an dan bacaan Islami untuk mendukung program tahfidz serta tadarus harian santri.
+                    </p>
+                </div>
+
+                <!-- Fasilitas 4 -->
+                <div class="p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 hover:shadow-soft transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Sistem Audio & Multimedia Dakwah</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Perangkat tata suara jernih dan peralatan dokumentasi media untuk mendukung kajian rutin, khutbah Jumat, dan syiar digital.
+                    </p>
+                </div>
+
+                <!-- Fasilitas 5 -->
+                <div class="p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 hover:shadow-soft transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Selasar Halaqah & Kajian Santri</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Ruang serambi masjid yang kondusif untuk diskusi keislaman, setoran hafalan, dan pembinaan karakter santri.
+                    </p>
+                </div>
+
+                <!-- Fasilitas 6 -->
+                <div class="p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 hover:shadow-soft transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-[#233686] text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Penataan Sandal & Keamanan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Rak penyimpanan alas kaki yang tertib dengan pengawasan divisi tata tertib dan keamanan demi kenyamanan jamaah.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SUB-BAGIAN B: MEDIA SOSIAL KETAKMIRAN (TEPAT SETELAH FASILITAS) -->
+            <div id="sosmed" class="rounded-3xl bg-gradient-to-br from-[#233686] via-[#1c2c70] to-[#131f54] p-8 sm:p-12 lg:p-14 text-white shadow-2xl islamic-pattern-light relative overflow-hidden reveal">
+                <div class="max-w-4xl mx-auto text-center">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span>Syiar Digital Ketakmiran</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-4">
+                        Terhubung Bersama Media Sosial Takmir
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
+                        Ikuti dokumentasi kegiatan keagamaan, kajian islami, poster dakwah kreatif, dan informasi terbaru dari Takmir Masjid Baiturrohmah Pondok Pesantren Ar-Rohmah Putra.
+                    </p>
+
+                    <!-- 3 Kartu Platform Media Sosial dengan Logo Khusus -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- Instagram -->
+                        <a 
+                            href="https://www.instagram.com/takmir.baiturrohmah/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="group bg-white/10 hover:bg-white text-white hover:text-slate-900 backdrop-blur-md border border-white/20 rounded-3xl p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-1.5 shadow-lg"
+                        >
+                            <div class="w-16 h-16 rounded-2xl bg-white p-2.5 shadow-md mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <img 
+                                    src="https://i.ibb.co.com/SXfnj442/ig.png" 
+                                    alt="Logo Instagram Takmir Baiturrohmah" 
+                                    class="w-full h-full object-contain"
+                                    onerror="this.src='https://placehold.co/80x80/E1306C/ffffff?text=IG'"
+                                >
+                            </div>
+                            <h3 class="font-bold text-lg mb-1">Instagram</h3>
+                            <p class="text-xs sm:text-sm text-blue-200 group-hover:text-slate-600 mb-4">
+                                @takmir.baiturrohmah
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full bg-amber-400 text-slate-900">
+                                <span>Kunjungi Instagram</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </a>
+
+                        <!-- TikTok -->
+                        <a 
+                            href="https://www.tiktok.com/@takmir.baiturrohmah" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="group bg-white/10 hover:bg-white text-white hover:text-slate-900 backdrop-blur-md border border-white/20 rounded-3xl p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-1.5 shadow-lg"
+                        >
+                            <div class="w-16 h-16 rounded-2xl bg-white p-2.5 shadow-md mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <img 
+                                    src="https://i.ibb.co.com/rRsMT240/tiktok.png" 
+                                    alt="Logo TikTok Takmir Baiturrohmah" 
+                                    class="w-full h-full object-contain"
+                                    onerror="this.src='https://placehold.co/80x80/000000/ffffff?text=TT'"
+                                >
+                            </div>
+                            <h3 class="font-bold text-lg mb-1">TikTok</h3>
+                            <p class="text-xs sm:text-sm text-blue-200 group-hover:text-slate-600 mb-4">
+                                @takmir.baiturrohmah
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full bg-amber-400 text-slate-900">
+                                <span>Tonton di TikTok</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </a>
+
+                        <!-- YouTube -->
+                        <a 
+                            href="https://www.youtube.com/@TakmirMasjidBaiturrohmah" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="group bg-white/10 hover:bg-white text-white hover:text-slate-900 backdrop-blur-md border border-white/20 rounded-3xl p-6 flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-1.5 shadow-lg"
+                        >
+                            <div class="w-16 h-16 rounded-2xl bg-white p-2.5 shadow-md mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <img 
+                                    src="https://i.ibb.co.com/tMrZjRZx/yt.png" 
+                                    alt="Logo YouTube Takmir Masjid Baiturrohmah" 
+                                    class="w-full h-full object-contain"
+                                    onerror="this.src='https://placehold.co/80x80/FF0000/ffffff?text=YT'"
+                                >
+                            </div>
+                            <h3 class="font-bold text-lg mb-1">YouTube</h3>
+                            <p class="text-xs sm:text-sm text-blue-200 group-hover:text-slate-600 mb-4">
+                                @TakmirMasjidBaiturrohmah
+                            </p>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full bg-amber-400 text-slate-900">
+                                <span>Subscribe YouTube</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="bg-[#182663] text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pb-10 border-b border-white/10">
+                
+                <!-- Identitas Takmir -->
+                <div class="md:col-span-6">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center">
+                            <img 
+                                src="https://github.com/virtueterna28/DKM/blob/main/takmir%20logo.png?raw=true" 
+                                alt="Logo Takmir" 
+                                class="w-full h-full object-contain"
+                                onerror="this.src='https://placehold.co/100x100/233686/ffffff?text=TMB'"
+                            >
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Takmir Masjid Baiturrohmah</h3>
+                            <p class="text-xs text-blue-200">Ar-Rohmah Putra</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-blue-200 leading-relaxed max-w-md mb-4">
+                        “Hati seorang mukmin senantiasa terpaut dengan masjid. Mari bersama memakmurkan rumah Allah demi meraih ridha dan keberkahan-Nya.”
+                    </p>
+                    <p class="text-xs text-blue-300 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-amber-400"></i>
+                        <span> Ar-Rohmah Putra, Dau, Malang, Jawa Timur</span>
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div class="md:col-span-3">
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-amber-300 mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-blue-200">
+                        <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-white transition-colors">Tentang Takmir</a></li>
+                        <li><a href="#visi-misi" class="hover:text-white transition-colors">Visi, Misi & Moto</a></li>
+                        <li><a href="#struktur" class="hover:text-white transition-colors">Struktur Keanggotaan</a></li>
+                        <li><a href="#keuangan" class="hover:text-white transition-colors">Laporan Keuangan</a></li>
+                        <li><a href="#fasilitas" class="hover:text-white transition-colors">Fasilitas & Sosmed</a></li>
+                    </ul>
+                </div>
+
+                <!-- Ajakan Bertindak (CTA) -->
+                <div class="md:col-span-3">
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-amber-300 mb-4">Kontak & Informasi</h4>
+                    <p class="text-sm text-blue-200 mb-5">
+                        Punya pertanyaan, saran kegiatan, atau ingin berkolaborasi syiar bersama kami?
+                    </p>
+                    <a 
+                        href="https://www.instagram.com/takmir.baiturrohmah/" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm shadow-lg transition-all"
+                    >
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                        <span>Hubungi Kami</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-300">
+                <p>&copy; 2026 Takmir Masjid Baiturrohmah —  Ar-Rohmah Putra. website By abhipraya Damas - Dilindungi oleh Hak cipta.</p>
+                <p class="font-arabic text-base text-amber-300">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+      
+        const dataPengurus = [
+            // --- PEMBINA ---
+            {
+                departemen: "Pembina",
+                jabatan: "Pembina Takmir",
+                nama: "Ust. Moh. Nurur Rahman, S.S",
+                foto: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgLCQgICA8ICAgJCAoHCgoHCA8ICQcKFBEWIiAdExMYICggGBolJxMfITEhJSkrLi46Fx8zODMsNygtLjcBCgoKCAgOGgcNGisZExkrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIAMgAyAMBIgACEQEDEQH/xAAbAAEAAwEBAQEAAAAAAAAAAAAAAgQFAwEGB//EADMQAAICAAQFAQUIAgMAAAAAAAABAgMEESExBRIyQVFSYnFygpEiQmGBkqLB8BOxFbLh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAH/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwD9xAAAAAACMpJJt5JLdsCRCcopZyaivLfKZ+J4olmqEpv1vpMy66yx52Nyf4/dA2LuJUR0jnY/Z+zH6lO3itz6FGC/VIoAqO8sZiH1Tn+T5f8ARydkn1Sm/eyIAElZJdMpr3MiAO8cZiF0zn+b5v8AZYq4rcutRmv0yKAA26eJUS0lnW/a+1H6luEotZxakvKfMfMk6brK3nW3F/h94D6YGZhuKJ5K9KD9a6TRjJNJrJp7NEVIAAAAAAAAAAACrjcXGqPqsfTH+QJ4nE11Rznu9orqkYmJxdlrzlpHtFdMTnbZKyTnN5tkCoAAAAAAAAAAAAAAAAHfDYuyp5x1j3i+mRwAH0WGxNdsc4breL6onc+ZqslXJTg8mjcwWLjbH02Lqj/JFWgAAAAAAjKSSbeiSzbA5YvEKqtzer2ivUzAtslZNznq2dMZiHbNyekVpFelHAqAAAAAAAAAAAAAAAAAAAAAATqslXNTho0QAH0WExCtrU1o9pL0s7nzuDxDqmpLWL0kvVE+gjJNJrVNZpkVIAADL4viMkqI7z1l8Pg0pyUYuUtElmz5u61znOx7yefwgQABUAAAAAAA9inJpRzbfZAeAv08PWjtfyouQoqj0xgvyAxAb+SOc6KpdUYP8iKxAX7uHrV1P5WUZJxbUs012ZUeAAAAAAAAGrwjEZp0S3hrH4fBlE6bXCcLFvF5/EB9MCMJKSUo6qSzR4RVTitvLTyLex8ny9zEL/GbM7Y19oQ/c/6igVAAAAAAAAHsU5NKOreiRr4bDxrj5m92VuG1b2v3RL5FAAAAAA44nDxsj4mtmdgBhSTi2paNaNHhf4lVtavdIoFQAAAAAAABt8Kt5qeR71vk+XselLg1mVsq+04fuX9YIqvjp819z9pr6aHAlY85SflyZEqAAAAAAAANvDw5a614gTC7AigAAAAAAAIYiHNXYvMDEN59zBAAAqAAAAADvgZ8t9L9pL66A5VvKUX4cWAIglYspSXhyREAAAAAAAADbw8+aut+YEyhw23ep++JfIoAAAAAAACGIny12PxAxC/xK3ape+RQKgAAAAAAAACVazlFeXFADrjoct9y9pv66nAv8ZrytjZ2nD9y/qKAAAAAAAAAHsW4tOOjWqZr4bERsj4mt0Y57FuLTjmmu6A3QUKeILRWr5kXIX1S6ZQf5kVMHuaOc76o9UoL8wJnHE4iNcfM3sitdxBaqpfMyjJuTblm2+7ASbk25at6tngBUAAAAAAAAd8DDmvpXtJ/TUFjg1edsrO0Ifuf9YIq5xWrmp51vW+f5e5iH084qScZaqSyZ83dU4TnW94vL4iogAAAAAAAAAEnstWAB3hhL5duRe39k7R4dZ96UF7vtAUgX/8Ajn6/2f8ApF8On92UH71ygUgWJ4K+PbnXsM4Si1pLNPw0B4AAAAAAAAATpqc5wrW8nl8IGxwqrlp53vY+f5ex6W4RUUox0UVkjwipmXxfDtpXx3hpL4fJqEZRTTT1TWTQHzAO+Mw7qm4vWL1i/KOBUAAAPUm8ks232RKquc5KEdWzUw2GhVqtZ95AVaOHt5O37C9K6i9XVXDSMUv+xMEUAAAAADydcZaSSmvxR6AKF/D1q6v0soyg4txlmmuzN0530V2rKW/ZrqiBig630yqlyy27P1HIqAAAGrwjDtJ3y3npH4fJRweHds1FaRWsn6Yn0EYpJJaJLJICQAIoAAOGLw6trcHo94v0swLa5VzcJ6NH0xVxuEjbH02Lpl/AGAShBykox1b0R7bXKuThNZNF/h9HLH/LLqnt7MSo74ahVR5VrJ7v1HUAigAAAAAAAAAAAACF1UbIuMtuz9Jj3VuE3GW67+o2yvjaP8kM49cNV7X4AZJOquVk1CGrYqrlZJQgs2zcwWEjVH1WPql/BUTwmHVVagtXvJ+pncAigAAAAAAAOGJw1dqSsWq2a3iRlBx07diyAKgO06u8dPwOTTWj0A8AAAAAAAAAAAA9Sb0WoHhKEW9tvJ0hV3lr+B1A5U0V183+NKLk82/UdQAAAAAAAAAAAAAAAeNAAQlUntoRdT7ZMACDhLwzzJgAeHuTAA9UJeGTVT75IACUakt9SaQAHoAAAAAAAAAA/9k=", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "@nur_rahman805",
+                igLink: "https://www.instagram.com/nur_rahman805/"
+            },
+            {
+                departemen: "Pembina",
+                jabatan: "Pembina Takmir",
+                nama: "Ust. Moch. Nabiel Atha Tzany",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "@athatzany._",
+                igLink: "https://www.instagram.com/athatzany._/"
+            },
+            {
+                departemen: "Pembina",
+                jabatan: "Pembina Takmir",
+                nama: "Ust. Andi Alif Firmansyah",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "@andlfrmnsyh",
+                igLink: "https://www.instagram.com/andlfrmnsyh_/"
+            },
+
+            // --- PENGURUS INTI ---
+            {
+                departemen: "Pengurus Inti",
+                jabatan: "Ketua Umum",
+                nama: "Fahri Aurellian Wijaya",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "@fahri_awww",
+                igLink: "https://www.instagram.com/fahri_awww/"
+            },
+            {
+                departemen: "Pengurus Inti",
+                jabatan: "Wakil Ketua Umum",
+                nama: "Ga’ara Al Ahdani",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "@gaarrrrrr._",
+                igLink: "https://www.instagram.com/gaarrrrrr._/"
+            },
+            {
+                departemen: "Pengurus Inti",
+                jabatan: "Sekretaris & Bendahara Umum",
+                nama: "M. Rafa'at Hakam S.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "", // <-- Programmer dapat mengisi nama IG di sini
+                igLink: ""      // <-- Programmer dapat mengisi link IG di sini
+            },
+
+            // --- DEPARTEMEN IDARAH ---
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Kepala Divisi Tata Tertib",
+                nama: "Fadhil Surenggana",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "", // <-- Programmer dapat mengisi nama IG di sini
+                igLink: ""      // <-- Programmer dapat mengisi link IG di sini
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Divisi Keamanan",
+                nama: "Reno Adzam Armas",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Divisi Eksekutor",
+                nama: "Rafhael Griseldis S.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Kepala Divisi Tarbiyah",
+                nama: "A. Rafi Maulana F.A.F",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Kepala Unit Usaha",
+                nama: "Ahmad Syafiq S.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Divisi Unit Usaha",
+                nama: "Ahmad Syafiq S.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Divisi Peribadatan",
+                nama: "Moch. Iqbal Athaillah",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Kepala Divisi Seni & Kreatif",
+                nama: "Fattan Syafiq A.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Idarah",
+                jabatan: "Divisi Konten Media",
+                nama: "Sultan Raharja A.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+
+            // --- DEPARTEMEN RI'AYAH ---
+            {
+                departemen: "Departemen Ri’ayah",
+                jabatan: "Kepala Divisi Humas",
+                nama: "M. Fawwaz Naufal P.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Ri’ayah",
+                jabatan: "Divisi Humas",
+                nama: "Lintar Janadi H.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Ri’ayah",
+                jabatan: "Divisi Keuangan",
+                nama: "M. Hamka Alzanetti",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+
+            // --- DEPARTEMEN IMARAH ---
+            {
+                departemen: "Departemen Imarah",
+                jabatan: "Kepala Divisi Pemakmuran Masjid",
+                nama: "Rakha Nur Dzakwam",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Imarah",
+                jabatan: "Divisi Inventaris",
+                nama: "Bergas Samudra J.P.",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            },
+            {
+                departemen: "Departemen Imarah",
+                jabatan: "Divisi Teknologi",
+                nama: "M. Lais Kenzie Prayoga",
+                foto: "", // <-- Programmer dapat mengisi URL foto di sini
+                igUsername: "",
+                igLink: ""
+            }
+        ];
+
+        // Helper mendapatkan inisial nama untuk fallback foto
+        function getInitials(name) {
+            const cleanName = name.replace(/Ust\.?\s*/gi, '').trim();
+            const parts = cleanName.split(' ').filter(Boolean);
+            if (parts.length === 0) return 'TM';
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        // Render Struktur Keanggotaan berdasarkan filter departemen
+        function renderStruktur(filterDept = 'all') {
+            const container = document.getElementById('struktur-container');
+            container.innerHTML = '';
+
+            const urutanDepartemen = [
+                "Pembina",
+                "Pengurus Inti",
+                "Departemen Idarah",
+                "Departemen Ri’ayah",
+                "Departemen Imarah"
+            ];
+
+            const departemenToShow = filterDept === 'all' 
+                ? urutanDepartemen 
+                : urutanDepartemen.filter(d => d === filterDept);
+
+            departemenToShow.forEach(dept => {
+                const members = dataPengurus.filter(p => p.departemen === dept);
+                if (members.length === 0) return;
+
+                const sectionBlock = document.createElement('div');
+                sectionBlock.className = 'animate-fadeIn';
+
+                // Judul Kelompok Departemen
+                const headerHTML = `
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="h-8 w-1.5 rounded-full bg-[#233686]"></div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">${dept}</h3>
+                        <span class="px-3 py-0.5 rounded-full bg-takmir-soft text-[#233686] text-xs font-bold">
+                            ${members.length} Personel
+                        </span>
+                    </div>
+                `;
+
+                // Grid Kartu Anggota
+                const cardsHTML = members.map(person => {
+                    const initials = getInitials(person.nama);
+                    const hasPhoto = person.foto && person.foto.trim() !== '';
+                    const hasIgLink = person.igLink && person.igLink.trim() !== '';
+                    const displayIg = person.igUsername && person.igUsername.trim() !== '' 
+                        ? (person.igUsername.startsWith('@') ? person.igUsername : `@${person.igUsername}`)
+                        : '@takmir.baiturrohmah';
+
+                    const avatarElement = hasPhoto
+                        ? `<img src="${person.foto}" alt="${person.nama}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-xl font-extrabold text-[#233686]\\'>${initials}</span>'">`
+                        : `<span class="text-2xl font-extrabold text-[#233686]">${initials}</span>`;
+
+                    const igActionElement = hasIgLink
+                        ? `<a href="${person.igLink}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-takmir-soft hover:bg-[#233686] text-[#233686] hover:text-white text-xs font-bold transition-all duration-300">
+                               <i class="fa-brands fa-instagram text-sm"></i>
+                               <span class="truncate">${displayIg}</span>
+                           </a>`
+                        : `<div class="mt-4 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 text-xs font-medium cursor-default">
+                               <i class="fa-brands fa-instagram text-sm"></i>
+                               <span class="truncate">${person.igUsername ? displayIg : 'Instagram belum ditautkan'}</span>
+                           </div>`;
+
+                    return `
+                        <div class="bg-white rounded-3xl p-10 border border-slate-100 shadow-card hover:shadow-soft hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group">
+                            <div class="flex flex-col items-center text-center">
+                                <!-- Foto / Avatar -->
+                                <div class="w-36 h-36 rounded-3xl bg-gradient-to-br from-takmir-soft to-blue-100 border-2 border-white shadow-md flex items-center justify-center overflow-hidden mb-6 group-hover:scale-105 transition-transform">
+                                    ${avatarElement}
+                                </div>
+                                
+                                <!-- Badge Jabatan -->
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/60 text-xs font-bold uppercase tracking-wide mb-3">
+                                    ${person.jabatan}
+                                </span>
+                                
+                                <!-- Nama Lengkap -->
+                                <h4 class="font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+                                    ${person.nama}
+                                </h4>
+                            </div>
+
+                            <!-- Tautan Instagram -->
+                            ${igActionElement}
+                        </div>
+                    `;
+                }).join('');
+
+                sectionBlock.innerHTML = `
+                    ${headerHTML}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${cardsHTML}
+                    </div>
+                `;
+
+                container.appendChild(sectionBlock);
+            });
+        }
+
+        // Inisialisasi saat DOM siap
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Render Struktur Keanggotaan awal
+            renderStruktur('all');
+
+            // 2. Event Listener Tombol Filter Departemen
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-[#233686]', 'text-white', 'shadow-md');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-[#233686]', 'text-white', 'shadow-md');
+
+                    const filterValue = btn.getAttribute('data-filter');
+                    renderStruktur(filterValue);
+                });
+            });
+
+            // 3. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+                }
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+                });
+            });
+
+            // 4. Hero Image Slider Logic
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.remove('inactive');
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                        slide.classList.add('inactive');
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.remove('w-2.5', 'bg-white/50');
+                        dot.classList.add('w-8', 'bg-amber-400');
+                    } else {
+                        dot.classList.remove('w-8', 'bg-amber-400');
+                        dot.classList.add('w-2.5', 'bg-white/50');
+                    }
+                });
+
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                const next = (currentSlide + 1) % slides.length;
+                showSlide(next);
+            }
+
+            function prevSlide() {
+                const prev = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prev);
+            }
+
+            function resetInterval() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 5500);
+            }
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetInterval();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetInterval();
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const index = parseInt(dot.getAttribute('data-index'), 10);
+                    showSlide(index);
+                    resetInterval();
+                });
+            });
+
+            // Ambil ringkasan laporan dari sel J3:J6 spreadsheet.
+            window.handleTakmirFinance = function (response) {
+                if (!response || response.status !== 'ok' || !response.table?.rows) return;
+
+                const cells = response.table.rows.map(row => row.c?.[0]);
+                const getValue = index => {
+                    const cell = cells[index];
+                    if (!cell) return '-';
+                    if (cell.f) return cell.f;
+                    if (typeof cell.v === 'number' && index > 0) {
+                        return new Intl.NumberFormat('id-ID', {
+                            style: 'currency',
+                            currency: 'IDR',
+                            maximumFractionDigits: 0
+                        }).format(cell.v);
+                    }
+                    return cell.v ?? '-';
+                };
+
+                const date = getValue(0);
+                document.getElementById('financial-date').textContent = date;
+                document.getElementById('financial-date-caption').textContent = date;
+                document.getElementById('financial-total').textContent = getValue(1);
+                document.getElementById('financial-income').textContent = getValue(2);
+                document.getElementById('financial-expense').textContent = getValue(3);
+            };
+
+            const financeScript = document.createElement('script');
+            financeScript.src = 'https://docs.google.com/spreadsheets/d/1YU-Cs9ZFBLfOYy5beds9pJKsGdJno-JtpFX2qGGWkIE/gviz/tq?tqx=out:json;responseHandler:handleTakmirFinance&range=J3:J6';
+            financeScript.async = true;
+            document.head.appendChild(financeScript);
+
+            // Mulai auto-slide
+            slideInterval = setInterval(nextSlide, 5500);
+
+            // 5. Smooth Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
