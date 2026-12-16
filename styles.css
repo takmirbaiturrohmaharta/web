@@ -349,6 +349,208 @@ button:focus-visible {
     border: 2px solid #080f2b;
 }
 
+#irmas {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(232, 189, 97, 0.12), transparent 34%),
+        linear-gradient(145deg, #101b44, #080f2b 60%, #18285a);
+}
+
+#irmas h2,
+#irmas h3 {
+    color: var(--royal-ivory);
+}
+
+#irmas h2 span {
+    color: var(--royal-gold-light);
+}
+
+#irmas > div > div > div:first-child > span {
+    color: var(--royal-gold-light);
+    background: rgba(232, 189, 97, 0.1);
+    border: 1px solid var(--royal-border);
+}
+
+#irmas .irmas-copy {
+    color: var(--royal-muted);
+}
+
+#irmas .irmas-activity {
+    color: var(--royal-gold-light);
+    background: rgba(232, 189, 97, 0.1);
+    border: 1px solid var(--royal-border);
+}
+
+#irmas .irmas-cta {
+    color: var(--royal-ivory);
+    background: rgba(22, 37, 83, 0.88);
+    border-color: var(--royal-gold);
+}
+
+#irmas .irmas-cta > div > div:first-child {
+    color: var(--royal-deep);
+    background: var(--royal-gold-light);
+}
+
+#irmas .irmas-image-frame {
+    background: linear-gradient(135deg, rgba(255, 229, 160, 0.75), rgba(35, 54, 134, 0.6));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+#irmas .irmas-image-caption {
+    color: var(--royal-ivory);
+    background: rgba(8, 15, 43, 0.82);
+    border: 1px solid var(--royal-border);
+    backdrop-filter: blur(10px);
+}
+
+#infaq {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(232, 189, 97, 0.12), transparent 35%),
+        linear-gradient(145deg, #101b44, #080f2b 60%, #18285a);
+    border-top: 1px solid var(--royal-border);
+}
+
+#infaq .infaq-card {
+    background: linear-gradient(130deg, rgba(28, 48, 110, 0.97), rgba(8, 15, 43, 0.98));
+    border: 1px solid var(--royal-border);
+    box-shadow: inset 0 1px 0 rgba(255, 229, 160, 0.12), 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+#infaq h2 {
+    color: var(--royal-ivory);
+}
+
+#infaq > div > div > div > div:first-child > span {
+    color: var(--royal-gold-light);
+    background: rgba(232, 189, 97, 0.1);
+    border: 1px solid var(--royal-border);
+}
+
+#infaq .infaq-copy,
+#infaq .infaq-note {
+    color: var(--royal-muted);
+}
+
+#infaq .infaq-quote {
+    color: var(--royal-ivory);
+    border-color: var(--royal-gold);
+}
+
+#infaq .infaq-quote .font-arabic {
+    color: var(--royal-gold-light);
+}
+
+#infaq .qris-placeholder {
+    color: var(--royal-gold-light);
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px dashed rgba(255, 229, 160, 0.55);
+}
+
+#jadwal,
+#tata-tertib {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(232, 189, 97, 0.1), transparent 34%),
+        linear-gradient(145deg, #101b44, #080f2b 60%, #18285a);
+}
+
+#tata-tertib {
+    border-top: 1px solid var(--royal-border);
+}
+
+#jadwal h2,
+#tata-tertib h2 {
+    color: var(--royal-ivory);
+}
+
+#jadwal h2 span,
+#tata-tertib h2 span {
+    color: var(--royal-gold-light);
+}
+
+#jadwal > div > div:first-child > span,
+#tata-tertib > div > div:first-child > span {
+    color: var(--royal-gold-light);
+    background: rgba(232, 189, 97, 0.1);
+    border: 1px solid var(--royal-border);
+}
+
+#jadwal .jadwal-copy,
+#jadwal .jadwal-card-description,
+#tata-tertib .jadwal-copy,
+#tata-tertib .jadwal-card-description {
+    color: var(--royal-muted);
+}
+
+#jadwal .jadwal-card,
+#tata-tertib .jadwal-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 132px;
+    padding: 1.25rem;
+    color: var(--royal-ivory);
+    text-decoration: none;
+    background: rgba(22, 37, 83, 0.88);
+    border: 1px solid var(--royal-border);
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 229, 160, 0.1), 0 14px 35px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+#jadwal .jadwal-card:hover,
+#tata-tertib .jadwal-card:hover {
+    transform: translateY(-4px);
+    background: rgba(36, 55, 105, 0.95);
+    border-color: rgba(255, 229, 160, 0.7);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3), 0 0 22px rgba(232, 189, 97, 0.08);
+}
+
+#jadwal .jadwal-icon,
+#tata-tertib .jadwal-icon {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--royal-deep);
+    background: linear-gradient(135deg, #ffe5a0, #d7a544);
+    border-radius: 0.9rem;
+    font-size: 1.15rem;
+}
+
+#jadwal .jadwal-card-content,
+#tata-tertib .jadwal-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+#jadwal .jadwal-card-title,
+#tata-tertib .jadwal-card-title {
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#jadwal .jadwal-card-description,
+#tata-tertib .jadwal-card-description {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+#jadwal .jadwal-arrow,
+#tata-tertib .jadwal-arrow {
+    color: var(--royal-gold-light);
+    font-size: 0.875rem;
+    transition: transform 0.25s ease;
+}
+
+#jadwal .jadwal-card:hover .jadwal-arrow,
+#tata-tertib .jadwal-card:hover .jadwal-arrow {
+    transform: translate(2px, -2px);
+}
+
 @media (max-width: 640px) {
     #prev-slide,
     #next-slide {
